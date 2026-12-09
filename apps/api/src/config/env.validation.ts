@@ -1,0 +1,13 @@
+import Joi from 'joi';
+
+export const envValidationSchema = Joi.object({
+  NODE_ENV: Joi.string()
+    .valid('development', 'test', 'production')
+    .default('development'),
+
+  PORT: Joi.number().integer().min(1).max(65535).default(3000),
+
+  API_PREFIX: Joi.string().default('api'),
+
+  CORS_ORIGIN: Joi.string().uri().required(),
+});
