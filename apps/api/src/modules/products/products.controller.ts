@@ -15,6 +15,7 @@ import {
 
 import {
   ApiBadRequestResponse,
+  ApiBearerAuth,
   ApiConflictResponse,
   ApiCreatedResponse,
   ApiForbiddenResponse,
@@ -23,9 +24,16 @@ import {
   ApiOkResponse,
   ApiOperation,
   ApiTags,
+  ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 
-import { DevelopmentOnlyGuard } from '../../common/guards/development-only.guard.js';
+import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard.js';
+
+import { RolesGuard } from '../../common/guards/roles.guard.js';
+
+import { Roles } from '../../common/decorators/roles.decorator.js';
+
+import { Role } from '../../generated/prisma/client.js';
 
 import { ProductsService } from './products.service.js';
 import { CreateProductDto } from './dto/create-product.dto.js';
@@ -62,7 +70,10 @@ export class ProductsController {
   }
 
   @Post()
-  @UseGuards(DevelopmentOnlyGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.ADMIN)
+  @ApiBearerAuth()
+  @ApiUnauthorizedResponse()
   @ApiOperation({
     summary: 'Create a product (development only)',
   })
@@ -75,7 +86,10 @@ export class ProductsController {
   }
 
   @Patch(':id')
-  @UseGuards(DevelopmentOnlyGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.ADMIN)
+  @ApiBearerAuth()
+  @ApiUnauthorizedResponse()
   @ApiOperation({
     summary: 'Update a product (development only)',
   })
@@ -92,7 +106,10 @@ export class ProductsController {
   }
 
   @Delete(':id')
-  @UseGuards(DevelopmentOnlyGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.ADMIN)
+  @ApiBearerAuth()
+  @ApiUnauthorizedResponse()
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({
     summary: 'Deactivate a product (development only)',

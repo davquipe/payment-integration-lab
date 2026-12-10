@@ -16,4 +16,6 @@ export const envValidationSchema = Joi.object({
       scheme: ['postgresql', 'postgres'],
     })
     .required(),
+
+  JWT_ACCESS_SECRET: Joi.string().hex().length(64).required(),
 });
