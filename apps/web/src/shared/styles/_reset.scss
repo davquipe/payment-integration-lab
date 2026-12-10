@@ -1,0 +1,68 @@
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	min-width: 20rem;
+	font-family: var(--font-family);
+	font-size: var(--font-base);
+	line-height: 1.6;
+	color: var(--color-primary);
+	background: var(--color-surface);
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+	margin: 0;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}
+
+button {
+	cursor: pointer;
+}
+
+button:disabled {
+	cursor: not-allowed;
+}
+
+img,
+svg {
+	display: block;
+}
+
+img {
+	max-width: 100%;
+}
+
+:focus-visible {
+	outline: 0.125rem solid var(--color-stripe);
+	outline-offset: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}

@@ -20,7 +20,14 @@
 		"db:seed": "pnpm --filter ./apps/api exec prisma db seed",
 		"db:studio": "pnpm --filter ./apps/api exec prisma studio",
 		"db:validate": "pnpm --filter ./apps/api exec prisma validate",
-		"db:format": "pnpm --filter ./apps/api exec prisma format"
+		"db:format": "pnpm --filter ./apps/api exec prisma format",
+		"dev:web": "pnpm --filter ./apps/web run dev",
+		"build:web": "pnpm --filter ./apps/web run build",
+		"lint:web": "pnpm --filter ./apps/web run lint",
+		"preview:web": "pnpm --filter ./apps/web run preview",
+		"dev": "pnpm --parallel --filter ./apps/api --filter ./apps/web run dev:local",
+		"build": "pnpm build:api && pnpm build:web",
+		"lint": "pnpm lint:api && pnpm lint:web"
 	},
 	"engines": {
 		"node": ">=24.0.0"
