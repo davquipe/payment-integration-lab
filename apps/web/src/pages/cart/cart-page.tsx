@@ -238,13 +238,22 @@ export function CartPage() {
 						</p>
 					)}
 
-					<button type="button" className="btn btn--primary" disabled>
-						Proceed to checkout
-					</button>
+					{cart.canCheckout ? (
+						<Link to="/checkout" className="btn btn--primary">
+							Proceed to checkout
+						</Link>
+					) : (
+						<button
+							type="button"
+							className="btn btn--primary"
+							disabled>
+							Proceed to checkout
+						</button>
+					)}
 
 					<p className="cart__note">
-						Checkout integration is coming next. Prices are verified
-						when creating your order.
+						Review your order before paying. Final prices are
+						confirmed by our server.
 					</p>
 
 					<div className="cart__secure">

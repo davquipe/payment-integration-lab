@@ -9,15 +9,15 @@ import { LoginPage } from '../../pages/login/login-page'
 import { RegisterPage } from '../../pages/register/register-page'
 import { AccountPage } from '../../pages/account/account-page'
 import { AdminPage } from '../../pages/admin/admin-page'
-
 import { ProductsPage } from '../../pages/products/products-page'
-
 import { ProductDetailPage } from '../../pages/product-detail/product-detail-page'
-
 import { CartPage } from '../../pages/cart/cart-page'
+import { CheckoutPage } from '../../pages/checkout/checkout-page'
+import { CheckoutResultPage } from '../../pages/checkout-result/checkout-result-page'
+import { OrdersPage } from '../../pages/orders/orders-page'
+import { OrderDetailPage } from '../../pages/order-detail/order-detail-page'
 
 import { GuestRoute } from './guards/guest-route'
-
 import { ProtectedRoute } from './guards/protected-route'
 
 export function AppRouter() {
@@ -42,6 +42,22 @@ export function AppRouter() {
 
 				<Route element={<ProtectedRoute />}>
 					<Route path="account" element={<AccountPage />} />
+
+					<Route path="orders" element={<OrdersPage />} />
+
+					<Route path="orders/:id" element={<OrderDetailPage />} />
+
+					<Route path="checkout" element={<CheckoutPage />} />
+
+					<Route
+						path="checkout/success"
+						element={<CheckoutResultPage mode="success" />}
+					/>
+
+					<Route
+						path="checkout/cancel"
+						element={<CheckoutResultPage mode="cancel" />}
+					/>
 				</Route>
 
 				<Route element={<ProtectedRoute roles={['ADMIN']} />}>

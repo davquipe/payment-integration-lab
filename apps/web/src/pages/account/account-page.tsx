@@ -61,6 +61,9 @@ export function AccountPage() {
 				</div>
 
 				<dl className="account__details">
+					<Link to="/orders" className="btn btn--primary">
+						My orders
+					</Link>
 					<div>
 						<dt>Account role</dt>
 						<dd>{user.role}</dd>

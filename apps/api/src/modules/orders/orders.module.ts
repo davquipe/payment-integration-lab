@@ -5,10 +5,11 @@ import { AuthModule } from '../auth/auth.module.js';
 
 import { OrdersController } from './orders.controller.js';
 import { OrdersService } from './orders.service.js';
+import { OrderDetailsController } from './order-details.controller.js';
 
 @Module({
   imports: [PrismaModule, AuthModule],
-  controllers: [OrdersController],
+  controllers: [OrdersController, OrderDetailsController],
   providers: [OrdersService],
   exports: [OrdersService],
 })
