@@ -9,6 +9,7 @@ import { AuthModule } from './modules/auth/auth.module.js';
 import { OrdersModule } from './modules/orders/orders.module.js';
 import { PaymentsModule } from './modules/payments/payments.module.js';
 import { WebhooksModule } from './modules/webhooks/webhooks.module.js';
+import { RefundsModule } from './modules/refunds/refunds.module.js';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { WebhooksModule } from './modules/webhooks/webhooks.module.js';
     AuthModule,
     OrdersModule,
     PaymentsModule,
+    RefundsModule,
     WebhooksModule,
   ],
 })

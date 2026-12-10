@@ -27,6 +27,20 @@ enum PaymentStatus {
   EXPIRED
 }
 
+enum RefundStatus {
+  REQUESTED
+  PENDING
+  REQUIRES_ACTION
+  SUCCEEDED
+  FAILED
+  CANCELED
+}
+
+enum RefundReason {
+  requested_by_customer
+  duplicate
+}
+
 model Product {
   id          String      @id @default(uuid()) @db.Uuid
   name        String      @db.VarChar(150)
@@ -43,16 +57,17 @@ model Product {
 }
 
 model User {
-  id           String        @id @default(uuid()) @db.Uuid
-  name         String        @db.VarChar(100)
-  email        String        @unique @db.VarChar(254)
-  passwordHash String        @map("password_hash")
-  role         Role          @default(CUSTOMER)
-  isActive     Boolean       @default(true) @map("is_active")
-  sessions     AuthSession[]
-  orders       Order[]
-  createdAt    DateTime      @default(now()) @map("created_at")
-  updatedAt    DateTime      @updatedAt @map("updated_at")
+  id               String        @id @default(uuid()) @db.Uuid
+  name             String        @db.VarChar(100)
+  email            String        @unique @db.VarChar(254)
+  passwordHash     String        @map("password_hash")
+  role             Role          @default(CUSTOMER)
+  isActive         Boolean       @default(true) @map("is_active")
+  sessions         AuthSession[]
+  orders           Order[]
+  requestedRefunds Refund[]
+  createdAt        DateTime      @default(now()) @map("created_at")
+  updatedAt        DateTime      @updatedAt @map("updated_at")
 
   @@map("users")
 }
@@ -121,6 +136,7 @@ model Payment {
   returnBaseUrl           String         @map("return_base_url")
   paidAt                  DateTime?      @map("paid_at")
   webhookEvents           WebhookEvent[]
+  refunds                 Refund[]
   createdAt               DateTime       @default(now()) @map("created_at")
   updatedAt               DateTime       @updatedAt @map("updated_at")
 
@@ -141,4 +157,28 @@ model WebhookEvent {
 
   @@index([paymentId])
   @@map("webhook_events")
+}
+
+model Refund {
+  id             String       @id @default(uuid()) @db.Uuid
+  paymentId      String       @map("payment_id") @db.Uuid
+  requestedById  String       @map("requested_by_id") @db.Uuid
+  requestId      String       @map("request_id") @db.Uuid
+  stripeRefundId String?      @unique @map("stripe_refund_id")
+  amount         Int
+  currency       String       @db.VarChar(3)
+  reason         RefundReason
+  status         RefundStatus @default(REQUESTED)
+  failureReason  String?      @map("failure_reason")
+  version        Int          @default(0)
+  createdAt      DateTime     @default(now()) @map("created_at")
+  updatedAt      DateTime     @updatedAt @map("updated_at")
+
+  payment     Payment @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  requestedBy User    @relation(fields: [requestedById], references: [id], onDelete: Restrict)
+
+  @@unique([paymentId, requestId])
+  @@index([paymentId, status])
+  @@index([requestedById])
+  @@map("refunds")
 }

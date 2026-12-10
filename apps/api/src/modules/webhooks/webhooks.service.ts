@@ -21,6 +21,7 @@ import {
 } from '../../generated/prisma/client.js';
 
 import { StripeService } from '../payments/stripe.service.js';
+import { RefundsService } from '../refunds/refunds.service.js';
 
 interface EventReference {
   id: string;
@@ -42,6 +43,7 @@ export class WebhooksService {
     private readonly prisma: PrismaService,
     private readonly stripeService: StripeService,
     private readonly config: ConfigService,
+    private readonly refundsService: RefundsService,
   ) {}
 
   async handle(rawBody: Buffer, signature: string): Promise<void> {
@@ -55,6 +57,15 @@ export class WebhooksService {
       case 'checkout.session.completed':
       case 'checkout.session.expired':
         await this.handleCheckoutEvent(event);
+        break;
+
+      case 'refund.created':
+      case 'refund.updated':
+      case 'refund.failed':
+        await this.refundsService.handleStripeRefund(event.data.object, {
+          id: event.id,
+          type: event.type,
+        });
         break;
 
       default:
