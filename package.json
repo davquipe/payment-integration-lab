@@ -5,7 +5,7 @@
 	"description": "Full-stack payment integration lab",
 	"scripts": {
 		"dev:api": "pnpm --filter ./apps/api run start:dev",
-		"build:api": "pnpm --filter ./apps/api run build",
+		"build:api": "pnpm db:generate && pnpm --filter ./apps/api run build",
 		"lint:api": "pnpm --filter ./apps/api run lint",
 		"db:up": "docker compose up -d --wait",
 		"db:down": "docker compose down",
@@ -13,7 +13,14 @@
 		"db:restart": "docker compose restart postgres",
 		"db:logs": "docker compose logs -f postgres",
 		"db:status": "docker compose ps",
-		"db:shell": "docker compose exec postgres psql -U payment_user -d payment_lab"
+		"db:shell": "docker compose exec postgres psql -U payment_user -d payment_lab",
+		"db:generate": "pnpm --filter ./apps/api exec prisma generate",
+		"db:migrate": "pnpm --filter ./apps/api exec prisma migrate dev",
+		"db:deploy": "pnpm --filter ./apps/api exec prisma migrate deploy",
+		"db:seed": "pnpm --filter ./apps/api exec prisma db seed",
+		"db:studio": "pnpm --filter ./apps/api exec prisma studio",
+		"db:validate": "pnpm --filter ./apps/api exec prisma validate",
+		"db:format": "pnpm --filter ./apps/api exec prisma format"
 	},
 	"engines": {
 		"node": ">=24.0.0"
