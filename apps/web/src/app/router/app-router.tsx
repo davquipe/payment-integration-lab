@@ -8,6 +8,18 @@ import { StatusPage } from '../../pages/status/status-page'
 
 import { NotFoundPage } from '../../pages/not-found/not-found-page'
 
+import { LoginPage } from '../../pages/login/login-page'
+
+import { RegisterPage } from '../../pages/register/register-page'
+
+import { AccountPage } from '../../pages/account/account-page'
+
+import { AdminPage } from '../../pages/admin/admin-page'
+
+import { GuestRoute } from './guards/guest-route'
+
+import { ProtectedRoute } from './guards/protected-route'
+
 export function AppRouter() {
 	return (
 		<Routes>
@@ -15,6 +27,20 @@ export function AppRouter() {
 				<Route index element={<HomePage />} />
 
 				<Route path="status" element={<StatusPage />} />
+
+				<Route element={<GuestRoute />}>
+					<Route path="login" element={<LoginPage />} />
+
+					<Route path="register" element={<RegisterPage />} />
+				</Route>
+
+				<Route element={<ProtectedRoute />}>
+					<Route path="account" element={<AccountPage />} />
+				</Route>
+
+				<Route element={<ProtectedRoute roles={['ADMIN']} />}>
+					<Route path="admin" element={<AdminPage />} />
+				</Route>
 
 				<Route path="*" element={<NotFoundPage />} />
 			</Route>

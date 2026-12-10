@@ -86,6 +86,10 @@
 	}
 
 	@media (min-width: 48rem) {
+		&__status-label {
+			display: inline;
+		}
+
 		&__links {
 			gap: var(--space-8);
 		}
@@ -98,5 +102,13 @@
 		&__copyright {
 			grid-column: 1 / -1;
 		}
+	}
+
+	&__status-label {
+		display: none;
+	}
+
+	&__session {
+		color: var(--color-secondary);
 	}
 }

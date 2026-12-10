@@ -101,10 +101,13 @@ export class AuthService {
         refreshTokenHash: this.hashRefreshToken(refreshToken),
         expiresAt: new Date(Date.now() + SESSION_TTL_MS),
       },
-      select: { id: true },
+      select: {
+        id: true,
+        expiresAt: true,
+      },
     });
 
-    return this.issueTokens(user, session.id, refreshToken);
+    return this.issueTokens(user, session.id, refreshToken, session.expiresAt);
   }
 
   async refresh(refreshToken: string): Promise<AuthResponseDto> {
@@ -167,10 +170,16 @@ export class AuthService {
       return {
         user,
         sessionId: session.id,
+        expiresAt: session.expiresAt,
       };
     });
 
-    return this.issueTokens(result.user, result.sessionId, nextRefreshToken);
+    return this.issueTokens(
+      result.user,
+      result.sessionId,
+      nextRefreshToken,
+      result.expiresAt,
+    );
   }
 
   async logout(refreshToken: string): Promise<void> {
@@ -189,6 +198,7 @@ export class AuthService {
     user: PublicUser,
     sessionId: string,
     refreshToken: string,
+    refreshExpiresAt: Date,
   ): Promise<AuthResponseDto> {
     const payload: AccessTokenPayload = {
       sub: user.id,
@@ -202,6 +212,7 @@ export class AuthService {
     return {
       accessToken,
       refreshToken,
+      refreshExpiresAt,
       tokenType: 'Bearer',
       expiresIn: ACCESS_TOKEN_TTL,
       user,

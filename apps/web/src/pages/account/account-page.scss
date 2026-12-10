@@ -1,0 +1,80 @@
+.account {
+	max-width: 52rem;
+
+	&__heading {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	&__card {
+		display: grid;
+		gap: var(--space-6);
+		padding: var(--space-6);
+		border: 0.0625rem solid var(--color-border);
+		border-radius: var(--radius-lg);
+	}
+
+	&__profile {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+
+		h2 {
+			font-size: var(--font-xl);
+			font-weight: 800;
+			letter-spacing: -0.04em;
+		}
+
+		p {
+			color: var(--color-secondary);
+			font-size: var(--font-sm);
+			overflow-wrap: anywhere;
+		}
+	}
+
+	&__avatar {
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+		width: 4rem;
+		height: 4rem;
+		background: var(--color-muted);
+		border-radius: var(--radius-lg);
+	}
+
+	&__details {
+		display: grid;
+		gap: var(--space-4);
+		margin: 0;
+		padding-block: var(--space-6);
+		border-block: 0.0625rem solid var(--color-border);
+
+		div {
+			display: flex;
+			justify-content: space-between;
+			flex-wrap: wrap;
+			gap: var(--space-2);
+			font-size: var(--font-sm);
+		}
+
+		dt {
+			color: var(--color-secondary);
+		}
+
+		dd {
+			margin: 0;
+			font-weight: 700;
+		}
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+	}
+
+	&__error {
+		color: var(--color-danger);
+		font-size: var(--font-sm);
+	}
+}

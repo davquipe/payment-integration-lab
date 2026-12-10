@@ -1,10 +1,16 @@
-import { Activity, ShieldCheck } from 'lucide-react'
+import { Activity, ShieldCheck, UserRound } from 'lucide-react'
 
 import { Link, NavLink, Outlet } from 'react-router'
+
+import { useAppSelector } from '../../app/store/hooks'
 
 import './storefront-layout.scss'
 
 export function StorefrontLayout() {
+	const { status, user } = useAppSelector((state) => state.auth)
+
+	const authenticated = status === 'authenticated' && Boolean(user)
+
 	return (
 		<div className="storefront">
 			<header className="storefront__header">
@@ -23,10 +29,28 @@ export function StorefrontLayout() {
 							Shop
 						</NavLink>
 
-						<NavLink to="/status">
+						<NavLink to="/status" aria-label="System status">
 							<Activity size={16} />
-							System status
+
+							<span className="storefront__status-label">
+								System status
+							</span>
 						</NavLink>
+
+						{status === 'checking' ? (
+							<span
+								className="storefront__session"
+								role="status"
+								aria-label="Checking session">
+								<UserRound size={18} />
+							</span>
+						) : (
+							<NavLink to={authenticated ? '/account' : '/login'}>
+								<UserRound size={18} />
+
+								{authenticated ? 'Account' : 'Sign in'}
+							</NavLink>
+						)}
 					</nav>
 				</div>
 			</header>

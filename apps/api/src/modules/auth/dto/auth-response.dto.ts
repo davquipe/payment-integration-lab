@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, OmitType } from '@nestjs/swagger';
 
 import { Role } from '../../../generated/prisma/client.js';
 
@@ -23,6 +23,12 @@ export class UserResponseDto {
 }
 
 export class AuthResponseDto {
+  @ApiProperty({
+    type: String,
+    format: 'date-time',
+  })
+  refreshExpiresAt!: Date;
+
   @ApiProperty()
   accessToken!: string;
 
@@ -38,3 +44,8 @@ export class AuthResponseDto {
   @ApiProperty({ type: UserResponseDto })
   user!: UserResponseDto;
 }
+
+export class BrowserAuthResponseDto extends OmitType(AuthResponseDto, [
+  'refreshToken',
+  'refreshExpiresAt',
+] as const) {}
