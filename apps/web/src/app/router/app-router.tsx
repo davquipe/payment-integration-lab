@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router'
 
 import { StorefrontLayout } from '../../layouts/storefront/storefront-layout'
+import { AdminLayout } from '../../layouts/admin/admin-layout'
 
 import { HomePage } from '../../pages/home/home-page'
 import { StatusPage } from '../../pages/status/status-page'
@@ -60,11 +61,13 @@ export function AppRouter() {
 					/>
 				</Route>
 
-				<Route element={<ProtectedRoute roles={['ADMIN']} />}>
-					<Route path="admin" element={<AdminPage />} />
-				</Route>
-
 				<Route path="*" element={<NotFoundPage />} />
+			</Route>
+
+			<Route element={<ProtectedRoute roles={['ADMIN']} />}>
+				<Route path="admin" element={<AdminLayout />}>
+					<Route index element={<AdminPage />} />
+				</Route>
 			</Route>
 		</Routes>
 	)

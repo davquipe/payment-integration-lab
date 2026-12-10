@@ -10,6 +10,7 @@ import { OrdersModule } from './modules/orders/orders.module.js';
 import { PaymentsModule } from './modules/payments/payments.module.js';
 import { WebhooksModule } from './modules/webhooks/webhooks.module.js';
 import { RefundsModule } from './modules/refunds/refunds.module.js';
+import { AdminModule } from './modules/admin/admin.module.js';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { RefundsModule } from './modules/refunds/refunds.module.js';
     PaymentsModule,
     RefundsModule,
     WebhooksModule,
+    AdminModule,
   ],
 })
 export class AppModule {}
