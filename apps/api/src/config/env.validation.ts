@@ -10,4 +10,10 @@ export const envValidationSchema = Joi.object({
   API_PREFIX: Joi.string().default('api'),
 
   CORS_ORIGIN: Joi.string().uri().required(),
+
+  DATABASE_URL: Joi.string()
+    .uri({
+      scheme: ['postgresql', 'postgres'],
+    })
+    .required(),
 });

@@ -4,11 +4,16 @@
 	"private": true,
 	"description": "Full-stack payment integration lab",
 	"scripts": {
-		"dev": "pnpm --parallel --filter './apps/*' run dev",
 		"dev:api": "pnpm --filter ./apps/api run start:dev",
-		"dev:web": "pnpm --filter ./apps/web run dev",
-		"build": "pnpm -r run build",
-		"lint": "pnpm -r run lint"
+		"build:api": "pnpm --filter ./apps/api run build",
+		"lint:api": "pnpm --filter ./apps/api run lint",
+		"db:up": "docker compose up -d --wait",
+		"db:down": "docker compose down",
+		"db:stop": "docker compose stop postgres",
+		"db:restart": "docker compose restart postgres",
+		"db:logs": "docker compose logs -f postgres",
+		"db:status": "docker compose ps",
+		"db:shell": "docker compose exec postgres psql -U payment_user -d payment_lab"
 	},
 	"engines": {
 		"node": ">=24.0.0"
