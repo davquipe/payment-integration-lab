@@ -3,6 +3,45 @@
 	flex-direction: column;
 	min-height: 100dvh;
 
+	&__cart {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 2.25rem;
+		min-height: 2.75rem;
+	}
+
+	&__count {
+		position: absolute;
+		top: 0;
+		inset-inline-end: -0.25rem;
+		display: grid;
+		place-items: center;
+		min-width: 1.125rem;
+		min-height: 1.125rem;
+		padding-inline: 0.25rem;
+		color: var(--color-surface);
+		background: var(--color-primary);
+		border-radius: 1rem;
+		font-size: 0.625rem;
+		font-weight: 800;
+		line-height: 1;
+	}
+
+	@media (max-width: 39.99rem) {
+		&__nav {
+			gap: var(--space-2);
+			flex-wrap: wrap;
+			padding-block: var(--space-2);
+		}
+
+		&__links {
+			flex-wrap: wrap;
+			gap: var(--space-2);
+		}
+	}
+
 	&__header {
 		position: sticky;
 		top: 0;

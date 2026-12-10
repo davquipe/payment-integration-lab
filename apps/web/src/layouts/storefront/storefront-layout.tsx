@@ -1,4 +1,6 @@
-import { Activity, ShieldCheck, UserRound } from 'lucide-react'
+import { Activity, ShieldCheck, UserRound, ShoppingBag } from 'lucide-react'
+
+import { selectCartCount } from '../../features/cart/model/cart.selectors'
 
 import { Link, NavLink, Outlet } from 'react-router'
 
@@ -8,6 +10,8 @@ import './storefront-layout.scss'
 
 export function StorefrontLayout() {
 	const { status, user } = useAppSelector((state) => state.auth)
+
+	const cartCount = useAppSelector(selectCartCount)
 
 	const authenticated = status === 'authenticated' && Boolean(user)
 
@@ -25,8 +29,19 @@ export function StorefrontLayout() {
 					<nav
 						className="storefront__links"
 						aria-label="Main navigation">
-						<NavLink to="/" end>
-							Shop
+						<NavLink
+							to="/cart"
+							className="storefront__cart"
+							aria-label={`Shopping bag, ${cartCount} items`}>
+							<ShoppingBag size={21} />
+
+							{cartCount > 0 && (
+								<span
+									className="storefront__count"
+									aria-hidden="true">
+									{cartCount}
+								</span>
+							)}
 						</NavLink>
 
 						<NavLink to="/status" aria-label="System status">

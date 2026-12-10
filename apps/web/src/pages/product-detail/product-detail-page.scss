@@ -1,0 +1,85 @@
+.detail {
+	&__back {
+		display: inline-flex;
+		align-items: center;
+		justify-self: start;
+		gap: var(--space-2);
+		color: var(--color-secondary);
+		font-size: var(--font-sm);
+	}
+
+	&__grid {
+		display: grid;
+		gap: var(--space-8);
+	}
+
+	&__visual {
+		display: grid;
+		place-items: center;
+		min-width: 0;
+		aspect-ratio: 1;
+		color: var(--color-primary);
+		background: var(--color-muted);
+		border-radius: var(--radius-xl);
+
+		svg {
+			max-width: 65%;
+			height: auto;
+		}
+	}
+
+	&__info {
+		display: grid;
+		align-content: center;
+		gap: var(--space-4);
+		min-width: 0;
+
+		h1 {
+			font-size: clamp(2rem, 4vw, 3.5rem);
+			font-weight: 800;
+			letter-spacing: -0.055em;
+			line-height: 1.1;
+			overflow-wrap: anywhere;
+		}
+	}
+
+	&__category {
+		color: var(--color-secondary);
+		font-size: var(--font-xs);
+		font-weight: 700;
+		letter-spacing: 0.12em;
+	}
+
+	&__price {
+		font-size: var(--font-2xl);
+		font-weight: 800;
+	}
+
+	&__desc {
+		color: var(--color-secondary);
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+
+	&__benefits {
+		display: grid;
+		gap: var(--space-3);
+		padding-top: var(--space-6);
+		border-top: 0.0625rem solid var(--color-border);
+
+		span {
+			display: flex;
+			align-items: center;
+			gap: var(--space-3);
+			color: var(--color-secondary);
+			font-size: var(--font-sm);
+		}
+	}
+
+	@media (min-width: 48rem) {
+		&__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--space-12);
+		}
+	}
+}

@@ -1,8 +1,10 @@
-import { ArrowDownRight, Headphones, Package } from 'lucide-react'
+import { ArrowDownRight, Headphones } from 'lucide-react'
+
+import { Link } from 'react-router'
 
 import { useGetProductsQuery } from '../../features/products/api/products-api'
 
-import { formatCurrency } from '../../shared/utils/currency'
+import { ProductCard } from '../../features/products/components/product-card'
 
 import './home-page.scss'
 
@@ -28,10 +30,10 @@ export function HomePage() {
 						everything in between.
 					</p>
 
-					<a href="#featured-products" className="btn btn--primary">
+					<Link to="/products" className="btn btn--primary">
 						Explore products
 						<ArrowDownRight size={18} />
-					</a>
+					</Link>
 				</div>
 
 				<div className="home__visual" aria-hidden="true">
@@ -50,11 +52,9 @@ export function HomePage() {
 						<p>Discover our latest essentials.</p>
 					</div>
 
-					{data && (
-						<span className="home__count">
-							{data.meta.total} products
-						</span>
-					)}
+					<Link to="/products" className="btn btn--secondary">
+						View all
+					</Link>
 				</div>
 
 				{isLoading ? (
@@ -66,7 +66,9 @@ export function HomePage() {
 						<button
 							type="button"
 							className="btn btn--secondary"
-							onClick={() => refetch()}
+							onClick={() => {
+								void refetch()
+							}}
 							disabled={isFetching}>
 							Try again
 						</button>
@@ -76,28 +78,7 @@ export function HomePage() {
 				) : (
 					<div className="home__grid">
 						{products.map((product) => (
-							<article key={product.id} className="home__card">
-								<div className="home__image">
-									<Package
-										size={64}
-										strokeWidth={1}
-										aria-hidden="true"
-									/>
-								</div>
-
-								<div className="home__info">
-									<h3>{product.name}</h3>
-
-									<p>{product.description}</p>
-
-									<strong>
-										{formatCurrency(
-											product.unitAmount,
-											product.currency,
-										)}
-									</strong>
-								</div>
-							</article>
+							<ProductCard key={product.id} product={product} />
 						))}
 					</div>
 				)}
