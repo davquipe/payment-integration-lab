@@ -14,16 +14,24 @@ enum Role {
   ADMIN
 }
 
+enum OrderStatus {
+  PENDING
+  PAID
+  CANCELLED
+  EXPIRED
+}
+
 model Product {
-  id          String   @id @default(uuid()) @db.Uuid
-  name        String   @db.VarChar(150)
-  slug        String   @unique @db.VarChar(150)
-  description String   @db.Text
-  unitAmount  Int      @map("unit_amount")
-  currency    String   @default("usd") @db.VarChar(3)
-  isActive    Boolean  @default(true) @map("is_active")
-  createdAt   DateTime @default(now()) @map("created_at")
-  updatedAt   DateTime @updatedAt @map("updated_at")
+  id          String      @id @default(uuid()) @db.Uuid
+  name        String      @db.VarChar(150)
+  slug        String      @unique @db.VarChar(150)
+  description String      @db.Text
+  unitAmount  Int         @map("unit_amount")
+  currency    String      @default("usd") @db.VarChar(3)
+  isActive    Boolean     @default(true) @map("is_active")
+  orderItems  OrderItem[]
+  createdAt   DateTime    @default(now()) @map("created_at")
+  updatedAt   DateTime    @updatedAt @map("updated_at")
 
   @@map("products")
 }
@@ -36,6 +44,7 @@ model User {
   role         Role          @default(CUSTOMER)
   isActive     Boolean       @default(true) @map("is_active")
   sessions     AuthSession[]
+  orders       Order[]
   createdAt    DateTime      @default(now()) @map("created_at")
   updatedAt    DateTime      @updatedAt @map("updated_at")
 
@@ -56,4 +65,40 @@ model AuthSession {
   @@index([userId])
   @@index([expiresAt])
   @@map("auth_sessions")
+}
+
+model Order {
+  id          String      @id @default(uuid()) @db.Uuid
+  userId      String      @map("user_id") @db.Uuid
+  requestId   String      @map("request_id") @db.Uuid
+  status      OrderStatus @default(PENDING)
+  totalAmount Int         @map("total_amount")
+  currency    String      @default("usd") @db.VarChar(3)
+  items       OrderItem[]
+  createdAt   DateTime    @default(now()) @map("created_at")
+  updatedAt   DateTime    @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@unique([userId, requestId])
+  @@index([userId, createdAt])
+  @@index([status])
+  @@map("orders")
+}
+
+model OrderItem {
+  id          String @id @default(uuid()) @db.Uuid
+  orderId     String @map("order_id") @db.Uuid
+  productId   String @map("product_id") @db.Uuid
+  productName String @map("product_name") @db.VarChar(150)
+  quantity    Int
+  unitAmount  Int    @map("unit_amount")
+  totalAmount Int    @map("total_amount")
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@unique([orderId, productId])
+  @@index([productId])
+  @@map("order_items")
 }

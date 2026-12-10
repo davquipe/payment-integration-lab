@@ -6,6 +6,7 @@ import { envValidationSchema } from './config/env.validation.js';
 import { HealthModule } from './modules/health/health.module.js';
 import { ProductsModule } from './modules/products/products.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
+import { OrdersModule } from './modules/orders/orders.module.js';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { AuthModule } from './modules/auth/auth.module.js';
     HealthModule,
     ProductsModule,
     AuthModule,
+    OrdersModule,
   ],
 })
 export class AppModule {}
