@@ -30,7 +30,14 @@
 		"lint": "pnpm lint:api && pnpm lint:web",
 		"test:api": "pnpm db:up && pnpm build:api && node --test --test-reporter=spec tests/api.integration.test.mjs",
 		"test:api:integration": "node --test --test-reporter=spec tests/api.integration.test.mjs",
-		"check": "pnpm db:validate && pnpm build && pnpm lint && pnpm test:api"
+		"check": "pnpm db:up && pnpm db:validate && pnpm build && pnpm lint && pnpm test:api:integration && pnpm test:financial:integration && pnpm test:security:integration && pnpm test:web",
+		"test:financial": "pnpm db:up && pnpm build:api && node --test --test-reporter=spec tests/financial.integration.test.mjs",
+		"test:financial:integration": "node --test --test-reporter=spec tests/financial.integration.test.mjs",
+		"test:web": "pnpm --filter ./apps/web run test",
+		"test:web:watch": "pnpm --filter ./apps/web run test:watch",
+		"test:web:coverage": "pnpm --filter ./apps/web run test:coverage",
+		"test:security": "pnpm db:up && pnpm build:api && node --test --test-reporter=spec tests/security.integration.test.mjs",
+		"test:security:integration": "node --test --test-reporter=spec tests/security.integration.test.mjs"
 	},
 	"engines": {
 		"node": ">=24.0.0"

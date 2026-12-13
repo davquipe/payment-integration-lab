@@ -1,39 +1,31 @@
-import { Logger, ValidationPipe } from '@nestjs/common';
+import { Logger } from '@nestjs/common';
+
 import { ConfigService } from '@nestjs/config';
+
 import { NestFactory } from '@nestjs/core';
+
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import cookieParser from 'cookie-parser';
 
 import { AppModule } from './app.module.js';
+
+import { configureHttp } from './config/http.config.js';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule, {
     rawBody: true,
   });
 
-  app.use(cookieParser());
+  configureHttp(app);
 
   const config = app.get(ConfigService);
+
   const logger = new Logger('Bootstrap');
 
   const port = config.getOrThrow<number>('PORT');
+
   const prefix = config.getOrThrow<string>('API_PREFIX');
-  const origin = config.getOrThrow<string>('CORS_ORIGIN');
+
   const environment = config.getOrThrow<string>('NODE_ENV');
-
-  app.setGlobalPrefix(prefix);
-
-  app.enableCors({
-    origin,
-  });
-
-  app.useGlobalPipes(
-    new ValidationPipe({
-      whitelist: true,
-      forbidNonWhitelisted: true,
-      transform: true,
-    }),
-  );
 
   app.enableShutdownHooks();
 
