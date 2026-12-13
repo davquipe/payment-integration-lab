@@ -12,11 +12,19 @@ import { AdminProductsController } from './admin-products.controller.js';
 
 import { AdminProductsService } from './admin-products.service.js';
 
+import { AdminOrdersController } from './admin-orders.controller.js';
+
+import { AdminOrdersService } from './admin-orders.service.js';
+
 @Module({
   imports: [PrismaModule, AuthModule],
 
-  controllers: [AdminController, AdminProductsController],
+  controllers: [
+    AdminController,
+    AdminProductsController,
+    AdminOrdersController,
+  ],
 
-  providers: [AdminService, AdminProductsService],
+  providers: [AdminService, AdminProductsService, AdminOrdersService],
 })
 export class AdminModule {}

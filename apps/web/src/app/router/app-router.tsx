@@ -9,8 +9,12 @@ import { NotFoundPage } from '../../pages/not-found/not-found-page'
 import { LoginPage } from '../../pages/login/login-page'
 import { RegisterPage } from '../../pages/register/register-page'
 import { AccountPage } from '../../pages/account/account-page'
+
 import { AdminPage } from '../../pages/admin/admin-page'
 import { AdminProductsPage } from '../../pages/admin/products/admin-products-page'
+import { AdminOrdersPage } from '../../pages/admin/orders/admin-orders-page'
+import { AdminOrderDetailPage } from '../../pages/admin/orders/admin-order-detail-page'
+
 import { ProductsPage } from '../../pages/products/products-page'
 import { ProductDetailPage } from '../../pages/product-detail/product-detail-page'
 import { CartPage } from '../../pages/cart/cart-page'
@@ -70,6 +74,13 @@ export function AppRouter() {
 					<Route index element={<AdminPage />} />
 
 					<Route path="products" element={<AdminProductsPage />} />
+
+					<Route path="orders" element={<AdminOrdersPage />} />
+
+					<Route
+						path="orders/:id"
+						element={<AdminOrderDetailPage />}
+					/>
 
 					<Route path="*" element={<NotFoundPage />} />
 				</Route>

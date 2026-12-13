@@ -7,6 +7,7 @@ import {
 	ShieldCheck,
 	ArrowUpRight,
 	Package,
+	ClipboardList,
 } from 'lucide-react'
 
 import { useAppSelector } from '../../app/store/hooks'
@@ -35,6 +36,11 @@ export function AdminLayout() {
 					<NavLink to="/admin/products">
 						<Package size={19} />
 						Products
+					</NavLink>
+
+					<NavLink to="/admin/orders">
+						<ClipboardList size={19} />
+						Orders
 					</NavLink>
 
 					<span className="admin__label">Account</span>
