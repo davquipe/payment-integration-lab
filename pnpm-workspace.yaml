@@ -1,9 +1,13 @@
 packages:
-  - 'apps/*'
-  - 'packages/*'
+    - 'apps/*'
+    - 'packages/*'
+
 allowBuilds:
-  '@prisma/engines': false
-  '@scarf/scarf': false
-  argon2: false
-  esbuild: false
-  prisma: false
+    '@prisma/engines': false
+    '@scarf/scarf': false
+    argon2: false
+    esbuild: false
+    prisma: false
+
+overrides:
+    '@prisma/config@7.10.1>effect': '3.22.1'
