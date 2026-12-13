@@ -11,17 +11,26 @@ import { JwtService } from '@nestjs/jwt';
 import * as argon2 from 'argon2';
 
 import { PrismaService } from '../../database/prisma.service.js';
+
 import { Prisma } from '../../generated/prisma/client.js';
 
 import { publicUserSelect } from './types/auth.types.js';
 
+import {
+  LoginProtectionService,
+  PASSWORD_HASH_OPTIONS,
+} from './services/login-protection.service.js';
+
 import type { AccessTokenPayload, PublicUser } from './types/auth.types.js';
 
 import type { LoginDto } from './dto/login.dto.js';
+
 import type { RegisterDto } from './dto/register.dto.js';
+
 import type { AuthResponseDto } from './dto/auth-response.dto.js';
 
 const ACCESS_TOKEN_TTL = 15 * 60;
+
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 @Injectable()
@@ -29,18 +38,15 @@ export class AuthService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly jwtService: JwtService,
+    private readonly loginProtection: LoginProtectionService,
   ) {}
 
   async register(dto: RegisterDto): Promise<PublicUser> {
     const email = this.normalizeEmail(dto.email);
+
     const name = dto.name.trim();
 
-    const passwordHash = await argon2.hash(dto.password, {
-      type: argon2.argon2id,
-      memoryCost: 65536,
-      timeCost: 3,
-      parallelism: 1,
-    });
+    const passwordHash = await argon2.hash(dto.password, PASSWORD_HASH_OPTIONS);
 
     try {
       return await this.prisma.user.create({
@@ -66,6 +72,8 @@ export class AuthService {
   async login(dto: LoginDto): Promise<AuthResponseDto> {
     const email = this.normalizeEmail(dto.email);
 
+    this.loginProtection.consume(email);
+
     const account = await this.prisma.user.findUnique({
       where: { email },
       select: {
@@ -75,13 +83,12 @@ export class AuthService {
       },
     });
 
-    if (!account || !account.isActive) {
-      throw new UnauthorizedException('Invalid credentials');
-    }
+    const isValid = await this.loginProtection.verifyPassword(
+      dto.password,
+      account?.passwordHash,
+    );
 
-    const isValid = await argon2.verify(account.passwordHash, dto.password);
-
-    if (!isValid) {
+    if (!account || !account.isActive || !isValid) {
       throw new UnauthorizedException('Invalid credentials');
     }
 
@@ -112,9 +119,11 @@ export class AuthService {
 
   async refresh(refreshToken: string): Promise<AuthResponseDto> {
     const tokenHash = this.hashRefreshToken(refreshToken);
+
     const now = new Date();
 
     const nextRefreshToken = this.generateRefreshToken();
+
     const nextTokenHash = this.hashRefreshToken(nextRefreshToken);
 
     const result = await this.prisma.$transaction(async (tx) => {

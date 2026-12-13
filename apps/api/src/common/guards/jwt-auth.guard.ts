@@ -3,16 +3,18 @@ import { Injectable, UnauthorizedException } from '@nestjs/common';
 import type { CanActivate, ExecutionContext } from '@nestjs/common';
 
 import { JwtService } from '@nestjs/jwt';
+
 import { isUUID } from 'class-validator';
 
 import { PrismaService } from '../../database/prisma.service.js';
 
 import { publicUserSelect } from '../../modules/auth/types/auth.types.js';
 
-import type {
-  AccessTokenPayload,
-  AuthenticatedRequest,
-} from '../../modules/auth/types/auth.types.js';
+import type { AuthenticatedRequest } from '../../modules/auth/types/auth.types.js';
+
+const MAX_ACCESS_TOKEN_TTL = 15 * 60;
+
+const CLOCK_SKEW_SECONDS = 5;
 
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
@@ -32,20 +34,32 @@ export class JwtAuthGuard implements CanActivate {
       throw new UnauthorizedException('Access token is required');
     }
 
-    let payload: AccessTokenPayload;
+    let payload: Record<string, unknown>;
 
     try {
-      payload = await this.jwtService.verifyAsync<AccessTokenPayload>(token);
+      payload =
+        await this.jwtService.verifyAsync<Record<string, unknown>>(token);
     } catch {
       throw new UnauthorizedException('Invalid or expired access token');
     }
+
+    const now = Math.floor(Date.now() / 1000);
 
     if (
       !payload ||
       typeof payload.sub !== 'string' ||
       typeof payload.sid !== 'string' ||
-      !isUUID(payload.sub) ||
-      !isUUID(payload.sid)
+      !isUUID(payload.sub, '4') ||
+      !isUUID(payload.sid, '4') ||
+      typeof payload.iat !== 'number' ||
+      typeof payload.exp !== 'number' ||
+      !Number.isSafeInteger(payload.iat) ||
+      !Number.isSafeInteger(payload.exp) ||
+      payload.iat <= 0 ||
+      payload.iat > now + CLOCK_SKEW_SECONDS ||
+      payload.exp <= now ||
+      payload.exp <= payload.iat ||
+      payload.exp - payload.iat > MAX_ACCESS_TOKEN_TTL
     ) {
       throw new UnauthorizedException('Invalid access token');
     }

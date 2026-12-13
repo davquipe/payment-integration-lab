@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 
 import { ConfigModule } from '@nestjs/config';
 
-import { envValidationSchema } from './config/env.validation.js';
+import { validateEnvironment } from './config/env.validation.js';
 
 import { SecurityModule } from './common/security/security.module.js';
 
@@ -16,9 +16,9 @@ import { OrdersModule } from './modules/orders/orders.module.js';
 
 import { PaymentsModule } from './modules/payments/payments.module.js';
 
-import { RefundsModule } from './modules/refunds/refunds.module.js';
-
 import { WebhooksModule } from './modules/webhooks/webhooks.module.js';
+
+import { RefundsModule } from './modules/refunds/refunds.module.js';
 
 import { AdminModule } from './modules/admin/admin.module.js';
 
@@ -27,7 +27,7 @@ import { AdminModule } from './modules/admin/admin.module.js';
     ConfigModule.forRoot({
       isGlobal: true,
       cache: true,
-      validationSchema: envValidationSchema,
+      validate: validateEnvironment,
     }),
 
     SecurityModule,
