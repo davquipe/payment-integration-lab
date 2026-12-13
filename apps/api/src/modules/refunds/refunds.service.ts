@@ -12,6 +12,8 @@ import { isUUID } from 'class-validator';
 
 import { PrismaService } from '../../database/prisma.service.js';
 
+import { isTransactionConflict } from '../../common/utils/transaction-conflict.js';
+
 import {
   OrderStatus,
   PaymentStatus,
@@ -212,7 +214,10 @@ export class RefundsService {
 
   async handleStripeRefund(
     stripeRefund: Stripe.Refund,
-    event: { id: string; type: string },
+    event: {
+      id: string;
+      type: string;
+    },
   ): Promise<void> {
     const refundId = stripeRefund.metadata?.refundId;
 
@@ -338,8 +343,9 @@ export class RefundsService {
         );
       } catch (error: unknown) {
         const retryable =
-          error instanceof Prisma.PrismaClientKnownRequestError &&
-          (error.code === 'P2034' || error.code === 'P2002');
+          isTransactionConflict(error) ||
+          (error instanceof Prisma.PrismaClientKnownRequestError &&
+            error.code === 'P2002');
 
         if (!retryable) {
           throw error;
@@ -359,7 +365,10 @@ export class RefundsService {
   private async synchronizeRefund(
     refundId: string,
     stripeRefundId: string,
-    event?: { id: string; type: string },
+    event?: {
+      id: string;
+      type: string;
+    },
   ): Promise<Refund> {
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
       const local = await this.prisma.refund.findUnique({
@@ -453,8 +462,7 @@ export class RefundsService {
       } catch (error: unknown) {
         const retryable =
           error instanceof RefundConcurrencyError ||
-          (error instanceof Prisma.PrismaClientKnownRequestError &&
-            error.code === 'P2034');
+          isTransactionConflict(error);
 
         if (!retryable) {
           throw error;
