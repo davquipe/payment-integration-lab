@@ -27,7 +27,10 @@
 		"preview:web": "pnpm --filter ./apps/web run preview",
 		"dev": "pnpm --parallel --filter ./apps/api --filter ./apps/web run dev:local",
 		"build": "pnpm build:api && pnpm build:web",
-		"lint": "pnpm lint:api && pnpm lint:web"
+		"lint": "pnpm lint:api && pnpm lint:web",
+		"test:api": "pnpm db:up && pnpm build:api && node --test --test-reporter=spec tests/api.integration.test.mjs",
+		"test:api:integration": "node --test --test-reporter=spec tests/api.integration.test.mjs",
+		"check": "pnpm db:validate && pnpm build && pnpm lint && pnpm test:api"
 	},
 	"engines": {
 		"node": ">=24.0.0"
