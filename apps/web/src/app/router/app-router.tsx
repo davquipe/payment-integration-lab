@@ -10,6 +10,7 @@ import { LoginPage } from '../../pages/login/login-page'
 import { RegisterPage } from '../../pages/register/register-page'
 import { AccountPage } from '../../pages/account/account-page'
 import { AdminPage } from '../../pages/admin/admin-page'
+import { AdminProductsPage } from '../../pages/admin/products/admin-products-page'
 import { ProductsPage } from '../../pages/products/products-page'
 import { ProductDetailPage } from '../../pages/product-detail/product-detail-page'
 import { CartPage } from '../../pages/cart/cart-page'
@@ -67,6 +68,10 @@ export function AppRouter() {
 			<Route element={<ProtectedRoute roles={['ADMIN']} />}>
 				<Route path="admin" element={<AdminLayout />}>
 					<Route index element={<AdminPage />} />
+
+					<Route path="products" element={<AdminProductsPage />} />
+
+					<Route path="*" element={<NotFoundPage />} />
 				</Route>
 			</Route>
 		</Routes>

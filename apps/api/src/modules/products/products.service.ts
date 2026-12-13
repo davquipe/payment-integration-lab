@@ -109,7 +109,6 @@ export class ProductsService {
       return await this.prisma.product.update({
         where: {
           id,
-          isActive: true,
         },
         data: dto,
       });
