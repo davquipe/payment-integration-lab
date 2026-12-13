@@ -39,7 +39,12 @@
 		"test:security": "pnpm db:up && pnpm build:api && node --test --test-reporter=spec tests/security.integration.test.mjs",
 		"test:security:integration": "node --test --test-reporter=spec tests/security.integration.test.mjs",
 		"test:auth-security": "pnpm db:up && pnpm build:api && node --test --test-reporter=spec tests/auth-security.integration.test.mjs",
-		"test:auth-security:integration": "node --test --test-reporter=spec tests/auth-security.integration.test.mjs"
+		"test:auth-security:integration": "node --test --test-reporter=spec tests/auth-security.integration.test.mjs",
+		"docker:build:api": "docker build --target api-runtime -t nexus-api:local .",
+		"docker:build:web": "docker build --target web-runtime -t nexus-web:local .",
+		"docker:build:migrate": "docker build --target migration-runtime -t nexus-migrate:local .",
+		"docker:build": "pnpm docker:build:api && pnpm docker:build:web && pnpm docker:build:migrate",
+		"docker:smoke": "bash scripts/docker/smoke.sh"
 	},
 	"engines": {
 		"node": ">=24.0.0"
