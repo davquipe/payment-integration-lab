@@ -29,7 +29,7 @@ export const ORIGIN = 'http://localhost:5173'
 
 export const WEBHOOK_SECRET = `whsec_${randomBytes(32).toString('hex')}`
 
-function createEnvironment() {
+export function createEnvironment() {
 	const source = parseEnv(
 		readFileSync(resolve(API_DIRECTORY, '.env'), 'utf8'),
 	)
@@ -71,7 +71,7 @@ function createEnvironment() {
 	}
 }
 
-function resolveApiEntry() {
+export function resolveApiEntry() {
 	const candidates = [
 		resolve(API_DIRECTORY, 'dist/main.js'),
 		resolve(API_DIRECTORY, 'dist/src/main.js'),
@@ -84,7 +84,7 @@ function resolveApiEntry() {
 	return entry
 }
 
-async function assertPortAvailable() {
+export async function assertPortAvailable() {
 	await new Promise((resolve, reject) => {
 		const server = createServer()
 
