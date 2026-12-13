@@ -9,3 +9,6 @@ coverage/
 *.log
 
 /apps/api/src/generated/prisma/
+
+.env.deploy
+!.env.deploy.example
